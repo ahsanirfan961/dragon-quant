@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { DomainSummary } from "@/lib/types/api";
 
 interface TopAppBarProps {
@@ -24,6 +26,13 @@ export function TopAppBar({
         </div>
 
         <nav className="flex flex-wrap gap-2">
+          <Link
+            href="/relative-analysis"
+            className="rounded-md border border-emerald-300/45 bg-emerald-300/10 px-3 py-2 text-sm font-medium text-emerald-100 transition hover:border-emerald-300/70 hover:bg-emerald-300/20"
+          >
+            Relative Asset Analysis
+          </Link>
+
           {domains.map((domain) => {
             const isActive = domain.id === activeDomainId;
             return (

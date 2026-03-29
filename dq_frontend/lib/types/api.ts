@@ -48,3 +48,49 @@ export interface HealthResponse {
   environment: string;
   timestamp: string;
 }
+
+export interface RelativeCorrelationRequest {
+  base_asset: string;
+  target_assets: string[];
+  windows: number[];
+}
+
+export interface RelativeCorrelationWindowValue {
+  window: number;
+  value: number | null;
+}
+
+export interface RelativeCorrelationRow {
+  asset: string;
+  latest_date: string | null;
+  correlations: RelativeCorrelationWindowValue[];
+  error: string | null;
+}
+
+export interface RelativeCorrelationResponse {
+  base_asset: string;
+  windows: number[];
+  generated_at: string;
+  rows: RelativeCorrelationRow[];
+}
+
+export interface HistoricalCorrelationRequest {
+  base_asset: string;
+  target_asset: string;
+  window: number;
+  period?: "6mo" | "1y" | "2y" | "5y" | "10y" | "max";
+}
+
+export interface HistoricalCorrelationPoint {
+  timestamp: string;
+  value: number;
+}
+
+export interface HistoricalCorrelationResponse {
+  base_asset: string;
+  target_asset: string;
+  window: number;
+  generated_at: string;
+  points: HistoricalCorrelationPoint[];
+  error: string | null;
+}
