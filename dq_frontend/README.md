@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dq_frontend
+
+Frontend presentation layer for dragon-quant.
+
+This app is responsible for:
+
+- Domain navigation and workflow orchestration.
+- Data-dense dashboards and chart rendering.
+- Calling backend APIs and visualizing normalized analytics output.
+
+Heavy computation and data engineering logic stays in `dq_backend`.
+
+## Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript (strict mode)
+- Tailwind CSS 4
+- ESLint 9 + `eslint-config-next`
+
+## UI Information Architecture
+
+Global layout follows a classic terminal-style structure:
+
+- Top App Bar: major financial domains (Portfolio, On-Chain, Macro, Strategy).
+- Dynamic Left Sidebar: context menu that updates based on selected domain.
+- Main Content Panel: charts, tables, analytics cards, and detail views.
+
+Example domain to sidebar mapping:
+
+- Macro Economic Analysis -> Bonds, Global M2, DXY Correlations, Liquidity Regimes
+- Crypto On-Chain Analysis -> Exchange Flows, Stablecoin Supply, Active Addresses
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and run local development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Default URL: `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local` (optional for local defaults):
 
-## Learn More
+```bash
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
+```
 
-To learn more about Next.js, take a look at the following resources:
+Use this base URL for all frontend API calls to FastAPI.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `pnpm dev`: start development server
+- `pnpm build`: create production build
+- `pnpm start`: run production server
+- `pnpm lint`: run ESLint checks
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Current baseline:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+dq_frontend/
+|-- app/
+|   |-- globals.css
+|   |-- layout.tsx
+|   `-- page.tsx
+|-- public/
+|-- package.json
+`-- tsconfig.json
+```
+
+Recommended expansion (as features are added):
+
+- `app/(domains)/`: domain-specific route groups
+- `components/layout/`: app shell, top bar, and sidebar components
+- `components/charts/`: TradingView Lightweight Charts wrappers
+- `lib/api/`: typed client modules for backend endpoints
+- `lib/types/`: shared frontend TypeScript types
+
+## Backend Integration Notes
+
+- Treat backend as source of truth for transformed and aligned datasets.
+- Avoid duplicating financial math in UI components.
+- Keep chart payload handling lightweight and resilient to partial data.
+
+## Important Next.js Guidance
+
+This project already includes framework-specific guardrails in `AGENTS.md`.
+
+- Check Next.js docs in `node_modules/next/dist/docs/` when using APIs that may have changed.
+- Respect deprecation notices before introducing patterns from older versions.

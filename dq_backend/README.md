@@ -1,32 +1,81 @@
 # dq_backend
 
-A project created with FastAPI CLI.
+Backend compute and API layer for dragon-quant.
 
-## Quick Start
+This service is responsible for:
 
-### Start the development server
+- Data ingestion and normalization pipelines.
+- Time-series alignment across market and macro datasets.
+- Quantitative analytics with Pandas/NumPy-class workloads.
+- Serving frontend-ready API payloads via FastAPI.
+
+## Stack
+
+- Python 3.11+
+- FastAPI
+- uv (dependency and environment management)
+
+## Getting Started
+
+From `dq_backend`:
 
 ```bash
-uv run fastapi dev
+uv sync
+uv run fastapi dev main.py
 ```
 
-Visit http://localhost:8000
+Default URL: `http://127.0.0.1:8000`
 
-### Deploy to FastAPI Cloud
+## API Docs
 
-> FastAPI Cloud is currently in private beta. Join the waitlist at https://fastapicloud.com
+When running locally:
 
-```bash
-uv run fastapi login
-uv run fastapi deploy
-```
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- ReDoc: `http://127.0.0.1:8000/redoc`
+
+## Current Baseline
+
+`main.py` currently exposes a basic health-style endpoint:
+
+- `GET /` -> returns a simple JSON message
+
+This is the bootstrap starting point before domain-specific analyzers are added.
 
 ## Project Structure
 
-- `main.py` - Your FastAPI application
-- `pyproject.toml` - Project dependencies
+Current:
 
-## Learn More
+```text
+dq_backend/
+|-- main.py
+|-- pyproject.toml
+`-- README.md
+```
 
-- [FastAPI Documentation](https://fastapi.tiangolo.com)
-- [FastAPI Cloud](https://fastapicloud.com)
+Recommended growth path:
+
+- `api/routes/`: domain-specific route modules
+- `services/`: data fetch, processing, and analytics orchestration
+- `schemas/`: Pydantic request/response models
+- `core/`: settings, logging, and shared infrastructure
+
+## API Contract Conventions
+
+Use these conventions as routes are added:
+
+- Prefer versioned route prefixes for new functional surfaces (for example `/api/v1/...`).
+- Return stable JSON shapes and avoid breaking field renames without migration notes.
+- Keep numeric series payloads explicit about timestamp granularity and timezone.
+- Offload expensive transformations to backend services, not frontend consumers.
+
+## Frontend Integration Expectations
+
+- Frontend should consume pre-aligned data designed for visualization.
+- Response payloads should be optimized for charting and table rendering.
+- Avoid returning ambiguous mixed-frequency series without metadata.
+
+## Environment Notes
+
+No required environment variables are defined yet.
+
+As external providers are introduced, centralize environment handling in a dedicated settings module and document required variables in this README.
