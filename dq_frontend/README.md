@@ -69,6 +69,12 @@ dq_frontend/
 |   |-- globals.css
 |   |-- layout.tsx
 |   `-- page.tsx
+|-- components/
+|   |-- charts/
+|   `-- shell/
+|-- lib/
+|   |-- api/
+|   `-- types/
 |-- public/
 |-- package.json
 `-- tsconfig.json
@@ -77,10 +83,10 @@ dq_frontend/
 Recommended expansion (as features are added):
 
 - `app/(domains)/`: domain-specific route groups
-- `components/layout/`: app shell, top bar, and sidebar components
-- `components/charts/`: TradingView Lightweight Charts wrappers
-- `lib/api/`: typed client modules for backend endpoints
-- `lib/types/`: shared frontend TypeScript types
+- `components/layout/`: reusable shells for route-specific workspaces
+- `components/charts/`: richer chart variants (multi-series, overlays, panes)
+- `lib/api/`: domain-specific API clients split by feature area
+- `lib/types/`: shared domain and analytics contracts
 
 ## Backend Integration Notes
 

@@ -35,11 +35,15 @@ When running locally:
 
 ## Current Baseline
 
-`main.py` currently exposes a basic health-style endpoint:
+Scaffolded API endpoints:
 
-- `GET /` -> returns a simple JSON message
+- `GET /` -> service banner and docs pointer
+- `GET /api/v1/health` -> service health payload
+- `GET /api/v1/domains` -> top app bar domain definitions
+- `GET /api/v1/navigation/{domain_id}` -> dynamic sidebar sections for selected domain
+- `GET /api/v1/analytics/{domain_id}/overview` -> starter KPI and time-series payload for dashboard rendering
 
-This is the bootstrap starting point before domain-specific analyzers are added.
+These endpoints provide the initial contract for the frontend shell and will be expanded into data-provider-backed analyzers.
 
 ## Project Structure
 
@@ -47,6 +51,12 @@ Current:
 
 ```text
 dq_backend/
+|-- app/
+|   |-- api/
+|   |-- core/
+|   |-- schemas/
+|   |-- services/
+|   `-- main.py
 |-- main.py
 |-- pyproject.toml
 `-- README.md
